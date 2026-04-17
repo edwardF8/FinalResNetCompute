@@ -1,0 +1,50 @@
+{
+    "method": "bayes",
+    "name": "ResNet-18",
+    "metric": {
+        "name": "val_loss",
+        "goal": "minimize"
+    },
+    "early_terminate": {
+        "type": "hyperband",
+        "min_iter": 10,
+        "eta": 3
+    },
+    "parameters": {
+        "learning_rate": {
+            "distribution": "log_uniform_values",
+            "min": 0.0001,
+            "max": 0.001
+        },
+        "batch_size": {
+            "values": [512, 1024]
+        },
+        "weight_decay": {
+            "value": 0.0001
+        },
+        "num_epochs": {
+            "value": 100
+        },
+        "num_precision": {
+            "value": 16
+        },
+        "num_classes": {
+            "value": 99
+        },
+        "model_type": {
+            "value": "resnet18"
+        },
+        "data_path": {
+            "value": "/work2/09870/williamratcliff/rruff_conditioned_2346k_v1_trainready.hdf5"
+        },
+        "model_path": {
+            "value": "./models/"
+        },
+        "num_workers": {
+            "value": 12
+        },
+        "prefetch_factor": {
+            "value": 4
+        }
+    }
+}
